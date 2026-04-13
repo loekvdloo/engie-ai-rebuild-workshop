@@ -1,0 +1,15 @@
+# .NET build output
+**/bin/
+**/obj/
+
+# IDE
+.vscode/
+*.user
+*.suo
+
+# Runtime logs
+logs/
+
+# Temporary files
+*.tmp
+*.bak

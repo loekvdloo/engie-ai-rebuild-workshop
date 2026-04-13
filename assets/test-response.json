@@ -1,0 +1,7 @@
+{
+  "messageId": "workshop-msg-001",
+  "correlationId": "workshop-corr-001",
+  "status": "Delivered",
+  "responseType": "Ack",
+  "errorCodes": []
+}

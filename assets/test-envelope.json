@@ -1,0 +1,13 @@
+{
+  "id": "workshop-001",
+  "type": "mma.msg.new",
+  "source": "ENTEM",
+  "msgtype": "AllocationServiceNotification",
+  "msgsubtype": "N101",
+  "msgid": "workshop-msg-001",
+  "msgcorrelationid": "workshop-corr-001",
+  "msgpayload": "<AllocationSeries><EAN>8712345678901</EAN><DocumentID>DOC-001</DocumentID><Quantity>10</Quantity></AllocationSeries>",
+  "entemsendacknowledgement": true,
+  "entemsendtooutput": true,
+  "entemvalidationresult": []
+}
