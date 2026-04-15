@@ -44,7 +44,7 @@ Doel: deelnemers bouwen met AI-assistentie een mini-versie van het ENGIE microse
   - README met runbook
 
 ## Referentie-inputs uit bronproject
-- Architectuur visual: `assets/applicatie_architectuur-opt-loek.drawio.png`
+- Architectuur visual: `assets/screenshot-2026-kickoff.png`
 - OneDrive voorbeeldberichten: `assets/onedrive-samples/*.xml`
 - JSON starterinput: `assets/test-envelope.json`
 - JSON verwacht antwoord: `assets/test-response.json`
@@ -55,6 +55,11 @@ Doel: deelnemers bouwen met AI-assistentie een mini-versie van het ENGIE microse
 1. Open deze map in VS Code.
 2. Lees 03-STAPPENPLAN.md en volg het stappenplan van boven naar beneden.
 3. Laat AI een eerste solution scaffold genereren op basis van 05-PROMPT-PACK.md.
+
+## Waar staan run en logging stappen?
+- Applicatie starten: zie 03-STAPPENPLAN.md bij "Stap 9A - Applicatie echt draaien".
+- Logbestanden maken en live bekijken: zie 03-STAPPENPLAN.md bij "Stap 9B - Logbestanden maken en bekijken".
+- Prompt voor overzichtelijke code + logging: zie 05-PROMPT-PACK.md bij "Prompt 9 - Overzichtelijke code en logging".
 
 ## Nieuwe GitHub repo maken (host instructie)
 ```powershell

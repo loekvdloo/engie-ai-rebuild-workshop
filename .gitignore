@@ -13,3 +13,6 @@ logs/
 # Temporary files
 *.tmp
 *.bak
+
+# Local environment overrides
+.env

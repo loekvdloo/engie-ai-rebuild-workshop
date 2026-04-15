@@ -32,8 +32,12 @@ Gebruik deze prompts direct in je AI tool.
 ## Prompt 8 - Explain and verify
 "Leg uit welke aannames je hebt gemaakt, welke files aangepast zijn, en geef 5 verificatiecommando's om build/test/run te valideren."
 
+## Prompt 9 - Overzichtelijke code en logging
+"Refactor de gegenereerde code zodat deze overzichtelijk en onderhoudbaar is. Gebruik per service vaste mappen (Controllers, Services, Models), korte methodes, duidelijke namen en zo min mogelijk duplicatie. Voeg per service file logging toe naar logs/<service>.log met minimaal timestamp, serviceName, correlationId, status en errorCodes. Laat daarna exact zien welke bestanden je hebt aangepast en waarom."
+
 ## Prompt hygiene checklist
 - Vraag AI om kleine, controleerbare stappen.
 - Laat AI altijd build/test commando's geven.
 - Laat AI alleen bestaande package versions gebruiken.
 - Vraag AI om backwards compatible refactors.
+- Vraag AI om expliciet te melden hoe je de app start en hoe je logs live bekijkt.

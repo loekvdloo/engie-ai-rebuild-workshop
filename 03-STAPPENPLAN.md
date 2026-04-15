@@ -2,6 +2,19 @@
 
 Dit is het enige document dat deelnemers tijdens het bouwen nodig hebben.
 
+## Start met de visual
+Gebruik eerst deze screenshot als routekaart:
+
+![Architectuur routekaart](assets/screenshot-2026-kickoff.png)
+
+Lees de flow altijd van links naar rechts:
+1. Kolom 1: EventHandler
+2. Kolom 2: MessageProcessor fase 2
+3. Kolom 3: MessageValidator
+4. Kolom 4: MessageProcessor fase 4
+5. Kolom 5: NackHandler
+6. Kolom 6: OutputHandler
+
 ## Wat je gaat maken
 - Een .NET solution met 5 services.
 - Een end-to-end pipeline: 1 -> 2 -> 3 -> 4 -> 5 -> 6.
@@ -12,6 +25,29 @@ Dit is het enige document dat deelnemers tijdens het bouwen nodig hebben.
 1. Lees 04-REFERENTIES.md voor de fase- en foutcode-afspraken.
 2. Houd 05-PROMPT-PACK.md open voor copy/paste prompts.
 3. Gebruik assets/test-envelope.json en assets/test-response.json als baseline.
+
+## Stapkaart: wat doet elke stap
+| Stap | Doel | Resultaat |
+|---|---|---|
+| 1 | Basis neerzetten | Solution + 5 services + 2 testprojecten builden |
+| 2 | Eén contracttaal maken | Gedeelde request/response modellen voor alle services |
+| 3 | Intakepunt bouwen | EventHandler ontvangt bericht en start de flow |
+| 4 | Voorbewerking doen | Processor fase 2 verrijkt en routeert naar validator |
+| 5 | Regels afdwingen | Validator bepaalt geldigheid en faultcodes |
+| 6 | Beslissen ACK/NACK | Processor fase 4 kiest succesvolle of foutroute |
+| 7 | Fouten standaardiseren | NackHandler maakt consistente error response |
+| 8 | Eindantwoord teruggeven | OutputHandler finaliseert uniforme API response |
+| 9 | Alles samen draaien | docker-compose start de complete keten |
+| 10 | Gedrag bewijzen | Contracttests dekken happy/invalid pad |
+| 11 | E2E snel checken | Smoke script verifieert runtime flow |
+| 12 | Oplevering valideren | Checklist bevestigt Definition of Done |
+
+## Snelle vertaling van visual naar bouwtaken
+- Blok 1-2: maak solution, services en shared contracts.
+- Blok 3-4: bouw intake endpoint en processor fase 2.
+- Blok 5-6: implementeer validaties en faultcodes.
+- Blok 7-8: bouw ACK/NACK beslislogica en output.
+- Blok 9-10: voeg compose, tests en smoke-check toe.
 
 ## Stap 1 - Solution en projecten
 Wat maken:
@@ -94,6 +130,44 @@ Wat maken:
 Klaar als:
 - `docker-compose up` start alle services zonder crash.
 
+## Stap 9A - Applicatie echt draaien
+Voer deze run-volgorde uit:
+1. `dotnet build`
+2. `dotnet test`
+3. `docker-compose up --build`
+
+Check tijdens run:
+- Alle services blijven draaien (geen crash-loop).
+- EventHandler endpoint is bereikbaar op de gekozen poort.
+- Een POST naar /api/messages geeft een response terug.
+
+Klaar als:
+- Je minimaal 1 succesvolle request end-to-end hebt uitgevoerd.
+
+## Stap 9B - Logbestanden maken en bekijken
+Wat maken:
+- Een map `logs/` in je eigen project.
+- Per service een logbestand, bijvoorbeeld:
+- logs/event-handler.log
+- logs/message-processor.log
+- logs/message-validator.log
+- logs/nack-handler.log
+- logs/output-handler.log
+
+Wat moet in elke logregel staan:
+- timestamp
+- serviceName
+- correlationId
+- status
+- errorCodes (indien aanwezig)
+
+Snel bekijken tijdens run (PowerShell):
+1. `Get-Content .\logs\event-handler.log -Wait`
+2. `Get-Content .\logs\message-validator.log -Wait`
+
+Klaar als:
+- Je voor 1 request dezelfde correlationId in meerdere service-logs terugziet.
+
 ## Stap 10 - Tests
 Wat maken:
 - Minimaal 2 contracttests:
@@ -118,3 +192,4 @@ Alles is klaar als onderstaande allemaal klopt:
 - Faultcodes zijn zichtbaar in NACK.
 - `dotnet test` groen.
 - `docker-compose up` stabiel.
+- Logbestanden tonen correlationId end-to-end over meerdere services.
